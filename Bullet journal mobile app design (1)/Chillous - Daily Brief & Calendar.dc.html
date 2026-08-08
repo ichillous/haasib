@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:#e3e0d8; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; width:max-content; min-width:100%; box-sizing:border-box; padding:54px; background:#e3e0d8; font-family:'Hanken Grotesk',sans-serif;">
+
+  <!-- title block -->
+  <div style="margin-bottom:42px; max-width:620px;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <div style="font-family:'Shantell Sans',cursive; font-size:30px; font-weight:600; color:#272620;">Chillous</div>
+      <div style="display:flex; align-items:baseline; gap:8px; font-size:22px; color:#b56a4d;"><span>&bull;</span><span style="font-size:18px;">&cir;</span><span>&ndash;</span></div>
+    </div>
+    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; line-height:1.55; color:#6e6c63; margin-top:8px;">A quiet bridge to Google Calendar. Chillous knows your whole day &mdash; and only speaks once.</div>
+  </div>
+
+  <div style="display:flex; align-items:flex-start; gap:64px;">
+
+    <!-- ============ FRAME 1 ============ -->
+    <div style="flex:none;">
+      <div style="margin:0 0 18px 4px;">
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#a09c92;">01</div>
+        <div style="font-family:'Shantell Sans',cursive; font-size:19px; font-weight:600; color:#272620; margin-top:3px;">The Daily Brief</div>
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:#8a877e; margin-top:2px; max-width:330px;">One glanceable line on the lock screen &mdash; opening to the morning it gathered.</div>
+      </div>
+      <div style="display:flex; align-items:flex-start; gap:30px;">
+
+        <!-- 1a · LOCK SCREEN -->
+        <div style="flex:none;">
+          <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.5), 0 6px 18px rgba(0,0,0,0.16);">
+            <div style="position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden; display:flex; flex-direction:column; background:linear-gradient(168deg,#f3ecdf 0%,#ece0d0 52%,#e1d1bf 100%);">
+              <!-- status bar -->
+              <div style="height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 8px; position:relative; z-index:5; color:#272620;">
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em;">9:41</div>
+                <div style="position:absolute; left:50%; top:11px; transform:translateX(-50%); width:108px; height:30px; background:#0c0c0e; border-radius:18px;"></div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                  <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+                </div>
+              </div>
+              <!-- clock -->
+              <div style="flex:none; padding:26px 0 0; text-align:center;">
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; font-weight:600; color:#6e6c63; letter-spacing:0.02em;">Monday, May 12</div>
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-size:84px; font-weight:600; line-height:1; color:#272620; letter-spacing:-0.03em; margin-top:4px;">9:41</div>
+              </div>
+              <div style="flex:1 1 auto;"></div>
+              <!-- notification -->
+              <div style="flex:none; padding:0 14px 16px;">
+                <div style="background:rgba(255,255,255,0.78); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); border-radius:24px; padding:16px 17px; box-shadow:0 10px 34px rgba(40,38,30,0.12);">
+                  <div style="display:flex; align-items:center; gap:9px; margin-bottom:11px;">
+                    <div style="width:24px; height:24px; border-radius:7px; background:#b56a4d; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; line-height:1;">&bull;</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:#6e6c63; flex:1;">Chillous</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#a8a59c;">now</div>
+                  </div>
+                  <div style="font-family:'Shantell Sans',cursive; font-size:18px; font-weight:600; color:#272620; line-height:1.25;">Your day, in one place</div>
+                  <div style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; color:#6e6c63; line-height:1.5; margin-top:6px;">3 carried over &middot; Team sync 9:00a &middot; Dentist 4:30p</div>
+                </div>
+              </div>
+              <div style="flex:none; height:32px; display:flex; align-items:center; justify-content:center;"><div style="width:132px; height:5px; border-radius:3px; background:rgba(39,38,32,0.22);"></div></div>
+            </div>
+          </div>
+          <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#8a877e; margin-top:15px;">Lock screen &mdash; speaks once</div>
+        </div>
+
+        <!-- 1b · IN-APP BRIEF -->
+        <div style="flex:none;">
+          <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.5), 0 6px 18px rgba(0,0,0,0.16);">
+            <div style="position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden; display:flex; flex-direction:column; background:#FBFAF6;">
+              <!-- status bar -->
+              <div style="height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 8px; position:relative; z-index:5; color:#272620;">
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em;">9:41</div>
+                <div style="position:absolute; left:50%; top:11px; transform:translateX(-50%); width:108px; height:30px; background:#0c0c0e; border-radius:18px;"></div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                  <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+                </div>
+              </div>
+              <!-- header -->
+              <div style="height:46px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 18px;">
+                <div style="font-family:'Shantell Sans',cursive; font-size:22px; font-weight:600; color:#272620;">Chillous</div>
+                <div style="display:flex; align-items:center; gap:2px; color:#6e6c63;">
+                  <div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4" fill="#FBFAF6"/><circle cx="15" cy="12" r="2.4" fill="#FBFAF6"/><circle cx="8" cy="17" r="2.4" fill="#FBFAF6"/></svg>
+                  </div>
+                  <div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+                  </div>
+                </div>
+              </div>
+              <!-- content -->
+              <div style="flex:1 1 auto; overflow:hidden; padding:6px 20px 0;">
+                <!-- morning card -->
+                <div style="background:#fff; border:1px solid #ece9e0; border-radius:24px; padding:22px 20px; box-shadow:0 4px 20px rgba(40,38,30,0.05);">
+                  <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10.5px; font-weight:700; color:#a8a59c;">Monday &middot; May 12</div>
+                  <div style="font-family:'Shantell Sans',cursive; font-size:30px; font-weight:600; color:#272620; line-height:1.05; margin-top:6px;">Good morning.</div>
+                  <div style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; color:#6e6c63; line-height:1.5; margin-top:7px;">Your whole day, gathered once. Nothing else will interrupt you.</div>
+
+                  <div style="height:1px; background:#ece9e0; margin:18px 0 14px;"></div>
+
+                  <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.14em; font-size:10px; font-weight:700; color:#a8a59c;">Carried over</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; color:#b56a4d; background:rgba(181,106,77,0.12); border-radius:7px; padding:1px 7px;">3</div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:9px;">
+                    <div style="display:flex; align-items:baseline; gap:11px;"><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#272620;">&bull;</span><span style="font-size:15px; color:#272620; flex:1;">Finish the web copy draft</span><span style="font-size:11.5px; color:#a8a59c;">Sat</span></div>
+                    <div style="display:flex; align-items:baseline; gap:11px;"><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#272620;">&bull;</span><span style="font-size:15px; color:#272620; flex:1;">Call Bob about the invoices</span><span style="font-size:11.5px; color:#a8a59c;">Fri</span></div>
+                    <div style="display:flex; align-items:baseline; gap:11px;"><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#272620;">&bull;</span><span style="font-size:15px; color:#272620; flex:1;">Book the retreat tickets</span><span style="font-size:11.5px; color:#a8a59c;">Fri</span></div>
+                  </div>
+
+                  <div style="display:flex; align-items:center; gap:9px; margin:16px 0 10px;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.14em; font-size:10px; font-weight:700; color:#a8a59c;">Today&rsquo;s events</div>
+                    <div style="height:1px; flex:1; background:#ece9e0;"></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:9px;">
+                    <div style="display:flex; align-items:baseline; gap:11px;"><span style="flex:0 0 44px; text-align:right; font-size:12px; color:#a8a59c; font-variant-numeric:tabular-nums;">9:00a</span><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#b56a4d;">&cir;</span><span style="font-size:15px; color:#272620; flex:1;">Team sync</span></div>
+                    <div style="display:flex; align-items:baseline; gap:11px;"><span style="flex:0 0 44px; text-align:right; font-size:12px; color:#a8a59c; font-variant-numeric:tabular-nums;">4:30p</span><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#b56a4d;">&cir;</span><span style="font-size:15px; color:#272620; flex:1;">Dentist</span></div>
+                  </div>
+
+                  <div style="margin-top:20px; background:#b56a4d; color:#fff; text-align:center; padding:14px; border-radius:15px; font-family:'Hanken Grotesk',sans-serif; font-size:15px; font-weight:700;">Start the day</div>
+                </div>
+
+                <!-- log peek -->
+                <div style="margin-top:20px; position:relative;">
+                  <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10px; font-weight:700; color:#a8a59c; padding-left:4px;">Today&rsquo;s log</div>
+                  <div style="margin-top:8px; padding:4px 4px 0; background-image:radial-gradient(#ece9e0 1.1px, transparent 1.1px); background-size:22px 22px; background-position:6px 8px;">
+                    <div style="display:flex; align-items:baseline; gap:11px; padding:6px 0;"><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#272620;">&bull;</span><span style="font-size:15px; color:#272620;">Stand-up notes to the team</span></div>
+                    <div style="display:flex; align-items:baseline; gap:11px; padding:6px 0;"><span style="flex:0 0 14px; text-align:center; font-size:13px; color:#6e6c63;">&ndash;</span><span style="font-size:15px; color:#272620;">Ship the beta by Friday</span></div>
+                  </div>
+                  <div style="position:absolute; left:0; right:0; bottom:0; height:46px; background:linear-gradient(transparent,#FBFAF6);"></div>
+                </div>
+              </div>
+
+              <!-- FAB -->
+              <div style="position:absolute; right:22px; bottom:96px; width:58px; height:58px; border-radius:50%; background:#b56a4d; color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:300; box-shadow:0 10px 22px -6px #b56a4d; z-index:8;">+</div>
+              <!-- tab bar -->
+              <div style="flex:none; height:80px; border-top:1px solid #ece9e0; background:#FBFAF6; display:flex; align-items:flex-start; padding:11px 12px 0;">
+                <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:#b56a4d;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>
+                  <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700;">Today</span>
+                </div>
+                <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:#a8a59c;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="9" y1="9.5" x2="9" y2="19.5"/><line x1="14.5" y1="9.5" x2="14.5" y2="19.5"/></svg>
+                  <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:600;">Calendar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#8a877e; margin-top:15px;">Expanded brief &mdash; above the log</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ FRAME 2 · COMPOSER ============ -->
+    <div style="flex:none;">
+      <div style="margin:0 0 18px 4px;">
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#a09c92;">02</div>
+        <div style="font-family:'Shantell Sans',cursive; font-size:19px; font-weight:600; color:#272620; margin-top:3px;">New entry</div>
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:#8a877e; margin-top:2px; max-width:330px;">Remind &amp; add-to-Google appear right beneath the time &mdash; contextual, never buried.</div>
+      </div>
+      <div style="flex:none;">
+        <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.5), 0 6px 18px rgba(0,0,0,0.16);">
+          <div style="position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden; display:flex; flex-direction:column; background:#FBFAF6;">
+            <!-- dimmed today behind -->
+            <div style="position:absolute; inset:0; display:flex; flex-direction:column;">
+              <div style="height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 8px; color:#272620;">
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px;">9:41</div>
+                <div style="position:absolute; left:50%; top:11px; transform:translateX(-50%); width:108px; height:30px; background:#0c0c0e; border-radius:18px;"></div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                  <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+                </div>
+              </div>
+              <div style="height:46px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 18px;">
+                <div style="font-family:'Shantell Sans',cursive; font-size:22px; font-weight:600; color:#272620;">Chillous</div>
+              </div>
+              <div style="padding:6px 24px;">
+                <div style="font-family:'Shantell Sans',cursive; font-size:24px; font-weight:600; color:#272620;">Monday, May 12</div>
+                <div style="margin-top:14px; display:flex; flex-direction:column; gap:14px; opacity:0.5;">
+                  <div style="display:flex; gap:11px; align-items:baseline;"><span style="font-size:13px; color:#b56a4d;">&cir;</span><span style="font-size:15px;">Team sync</span></div>
+                  <div style="display:flex; gap:11px; align-items:baseline;"><span style="font-size:13px;">&bull;</span><span style="font-size:15px;">Finish the web copy draft</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- scrim -->
+            <div style="position:absolute; inset:0; background:rgba(20,18,14,0.44);"></div>
+            <!-- sheet -->
+            <div style="position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:28px 28px 46px 46px; padding:10px 22px 26px; box-shadow:0 -10px 40px rgba(0,0,0,0.18);">
+              <div style="width:38px; height:4px; border-radius:2px; background:#ece9e0; margin:0 auto 16px;"></div>
+              <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px;">
+                <div style="font-family:'Shantell Sans',cursive; font-size:22px; font-weight:600; color:#272620;">New entry</div>
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12px; font-weight:600; color:#a8a59c;">Mon May 12</div>
+              </div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:18px; color:#272620; padding:2px 0 12px; border-bottom:1.5px solid #ece9e0;">Coffee with Dana</div>
+
+              <div style="display:flex; gap:8px; margin-top:16px;">
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #ece9e0; color:#6e6c63;"><span style="font-size:14px;">&bull;</span> Task</div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #b56a4d; color:#b56a4d; background:rgba(181,106,77,0.12);"><span style="font-size:13px;">&cir;</span> Event</div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #ece9e0; color:#6e6c63;"><span style="font-size:14px;">&ndash;</span> Note</div>
+              </div>
+
+              <!-- time row -->
+              <div style="display:flex; align-items:center; gap:8px; margin-top:16px;">
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #b56a4d; color:#b56a4d; background:rgba(181,106,77,0.12);">&#9719; 10:00 AM</div>
+              </div>
+
+              <!-- THE inline pair -->
+              <div style="display:flex; gap:8px; margin-top:12px; padding-left:2px;">
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #b56a4d; color:#b56a4d; background:rgba(181,106,77,0.12);">&#128276; Remind me &middot; 10 min before</div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 13px; border-radius:11px; font-family:'Hanken Grotesk',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #b56a4d; color:#b56a4d; background:rgba(181,106,77,0.12);">
+                  <svg width="14" height="14" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                  Add to Google Calendar
+                </div>
+              </div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12px; color:#a8a59c; margin-top:9px; padding-left:4px;">Saved to your <span style="color:#6e6c63; font-weight:600;">Chillous</span> calendar. Turn either off anytime.</div>
+
+              <div style="margin-top:22px; background:#b56a4d; color:#fff; text-align:center; padding:15px; border-radius:16px; font-family:'Hanken Grotesk',sans-serif; font-size:15.5px; font-weight:700;">Add to today</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#8a877e; margin-top:15px;">Composer sheet</div>
+      </div>
+    </div>
+
+    <!-- ============ FRAME 3 · SETTINGS ============ -->
+    <div style="flex:none;">
+      <div style="margin:0 0 18px 4px;">
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#a09c92;">03</div>
+        <div style="font-family:'Shantell Sans',cursive; font-size:19px; font-weight:600; color:#272620; margin-top:3px;">Make it yours</div>
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:#8a877e; margin-top:2px; max-width:330px;">Scoped, reversible Google Calendar connection &mdash; safe by design.</div>
+      </div>
+      <div style="flex:none;">
+        <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.5), 0 6px 18px rgba(0,0,0,0.16);">
+          <div style="position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden; display:flex; flex-direction:column; background:#FBFAF6;">
+            <div style="height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 8px; color:#272620;">
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px;">9:41</div>
+              <div style="position:absolute; left:50%; top:11px; transform:translateX(-50%); width:108px; height:30px; background:#0c0c0e; border-radius:18px;"></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+              </div>
+            </div>
+            <!-- header -->
+            <div style="flex:none; padding:8px 24px 14px; display:flex; align-items:center; gap:14px;">
+              <div style="width:38px; height:38px; border-radius:12px; border:1px solid #ece9e0; background:#fff; display:flex; align-items:center; justify-content:center; color:#6e6c63; font-size:20px;">&lsaquo;</div>
+              <div style="font-family:'Shantell Sans',cursive; font-size:26px; font-weight:600; color:#272620;">Make it yours</div>
+            </div>
+
+            <div style="flex:1 1 auto; overflow:hidden; padding:4px 22px 0;">
+              <!-- appearance (brief) -->
+              <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.15em; font-size:10.5px; font-weight:700; color:#a8a59c; padding-left:4px;">Appearance</div>
+              <div style="margin-top:9px; background:#fff; border:1px solid #ece9e0; border-radius:16px; display:flex; align-items:center; justify-content:space-between; padding:14px 16px;">
+                <span style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; color:#272620;">Feel &amp; theme</span>
+                <span style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; color:#a8a59c;">Paper &middot; Light &rsaquo;</span>
+              </div>
+
+              <!-- connections -->
+              <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.15em; font-size:10.5px; font-weight:700; color:#a8a59c; padding-left:4px; margin-top:24px;">Connections</div>
+              <div style="margin-top:9px; background:#fff; border:1px solid #ece9e0; border-radius:18px; overflow:hidden;">
+                <!-- account row -->
+                <div style="display:flex; align-items:center; gap:13px; padding:16px;">
+                  <div style="width:38px; height:38px; border-radius:10px; border:1px solid #ece9e0; display:flex; align-items:center; justify-content:center; flex:none;">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                  </div>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; font-weight:600; color:#272620;">Google Calendar</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#a8a59c; margin-top:1px;">jane@gmail.com</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; font-weight:700; color:#4e8a5b;"><span style="width:7px; height:7px; border-radius:50%; background:#4e8a5b;"></span> Connected</div>
+                </div>
+                <!-- dedicated calendar note -->
+                <div style="margin:0 14px 14px; background:#FBFAF6; border:1px solid #f1efe8; border-radius:13px; padding:13px 14px;">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="width:11px; height:11px; border-radius:50%; background:#b56a4d; flex:none;"></span>
+                    <span style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:600; color:#272620;">Chillous</span>
+                    <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#b56a4d; background:rgba(181,106,77,0.12); border-radius:6px; padding:2px 6px;">Its own calendar</span>
+                  </div>
+                  <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#6e6c63; line-height:1.5; margin-top:8px;">Chillous only ever writes here. Your other calendars are never edited.</div>
+                </div>
+                <div style="height:1px; background:#ece9e0; margin:0 16px;"></div>
+                <!-- toggle 1 -->
+                <div style="display:flex; align-items:flex-start; gap:13px; padding:16px;">
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:14.5px; font-weight:600; color:#272620;">Show my Google events in the log</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#a8a59c; line-height:1.45; margin-top:3px;">Read-only &mdash; they appear as <span style="color:#b56a4d;">&cir;</span>, never changed.</div>
+                  </div>
+                  <div style="flex:none; width:46px; height:28px; border-radius:999px; background:#b56a4d; position:relative; margin-top:2px;"><div style="position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div></div>
+                </div>
+                <div style="height:1px; background:#ece9e0; margin:0 16px;"></div>
+                <!-- toggle 2 -->
+                <div style="display:flex; align-items:flex-start; gap:13px; padding:16px;">
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:14.5px; font-weight:600; color:#272620;">Send Chillous events to Google</div>
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#a8a59c; line-height:1.45; margin-top:3px;">Only events you create here, added to the Chillous calendar.</div>
+                  </div>
+                  <div style="flex:none; width:46px; height:28px; border-radius:999px; background:#b56a4d; position:relative; margin-top:2px;"><div style="position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div></div>
+                </div>
+              </div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; font-weight:600; color:#b07158; padding:16px 4px 0;">Disconnect Google Calendar</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:12px; color:#a8a59c; line-height:1.5; padding:6px 4px 0;">Disconnecting stops all syncing. Nothing already in your day is removed.</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#8a877e; margin-top:15px;">Settings &mdash; Connections</div>
+      </div>
+    </div>
+
+    <!-- ============ FRAME 4 · DARK TODAY ============ -->
+    <div style="flex:none;">
+      <div style="margin:0 0 18px 4px;">
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#a09c92;">04</div>
+        <div style="font-family:'Shantell Sans',cursive; font-size:19px; font-weight:600; color:#272620; margin-top:3px;">Today, woven together</div>
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:#8a877e; margin-top:2px; max-width:330px;">Google events sit read-only in the stream beside your own marks. Shown in dark.</div>
+      </div>
+      <div style="flex:none;">
+        <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.55), 0 6px 18px rgba(0,0,0,0.3);">
+          <div style="position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden; display:flex; flex-direction:column; background:#141310;">
+            <div style="height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 8px; color:#edeae1;">
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px;">9:41</div>
+              <div style="position:absolute; left:50%; top:11px; transform:translateX(-50%); width:108px; height:30px; background:#000; border-radius:18px;"></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+              </div>
+            </div>
+            <!-- header -->
+            <div style="height:46px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 18px;">
+              <div style="font-family:'Shantell Sans',cursive; font-size:22px; font-weight:600; color:#edeae1;">Chillous</div>
+              <div style="display:flex; align-items:center; gap:2px; color:#9c998e;">
+                <div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4" fill="#141310"/><circle cx="15" cy="12" r="2.4" fill="#141310"/><circle cx="8" cy="17" r="2.4" fill="#141310"/></svg>
+                </div>
+                <div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+                </div>
+              </div>
+            </div>
+            <!-- content -->
+            <div style="flex:1 1 auto; overflow:hidden; padding:8px 22px 0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10.5px; font-weight:700; color:#615e56;">May 2025 &middot; Daily log</div>
+                <div style="font-family:'Hanken Grotesk',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#141310; background:#dd9173; border-radius:999px; padding:2px 7px;">Today</div>
+              </div>
+              <div style="font-family:'Shantell Sans',cursive; font-size:24px; font-weight:600; color:#edeae1; margin-top:3px;">Monday, May 12</div>
+
+              <div style="margin-top:16px; padding-top:6px; background-image:radial-gradient(#2a2820 1.1px, transparent 1.1px); background-size:22px 22px; background-position:8px 8px;">
+                <!-- row: google event -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0;">
+                  <div style="flex:0 0 48px; text-align:right; padding-right:12px; font-family:'Hanken Grotesk',sans-serif; font-size:12px; line-height:22px; color:#615e56; font-variant-numeric:tabular-nums;">9:00a</div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#dd9173;">&cir;</span>
+                  <div style="display:flex; flex-direction:column; flex:1; min-width:0; margin-left:11px;">
+                    <span style="font-size:15px; line-height:22px; color:#edeae1;">Team sync</span>
+                    <span style="font-size:11.5px; color:#615e56; margin-top:1px;">from Google</span>
+                  </div>
+                </div>
+                <!-- row: own task -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0;">
+                  <div style="flex:0 0 48px;"></div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#edeae1;">&bull;</span>
+                  <span style="font-size:15px; line-height:22px; color:#edeae1; margin-left:11px;">Finish the web copy draft</span>
+                </div>
+                <!-- row: google event -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0; margin-top:8px;">
+                  <div style="flex:0 0 48px; text-align:right; padding-right:12px; font-family:'Hanken Grotesk',sans-serif; font-size:12px; line-height:22px; color:#615e56; font-variant-numeric:tabular-nums;">11:30a</div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#dd9173;">&cir;</span>
+                  <div style="display:flex; flex-direction:column; flex:1; min-width:0; margin-left:11px;">
+                    <span style="font-size:15px; line-height:22px; color:#edeae1;">1:1 with Dana</span>
+                    <span style="font-size:11.5px; color:#615e56; margin-top:1px;">from Google</span>
+                  </div>
+                </div>
+                <!-- row: own note -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0;">
+                  <div style="flex:0 0 48px;"></div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#9c998e;">&ndash;</span>
+                  <span style="font-size:15px; line-height:22px; color:#edeae1; margin-left:11px;">Ship the beta by Friday</span>
+                </div>
+                <!-- row: own task w/ time -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0; margin-top:8px;">
+                  <div style="flex:0 0 48px; text-align:right; padding-right:12px; font-family:'Hanken Grotesk',sans-serif; font-size:12px; line-height:22px; color:#615e56; font-variant-numeric:tabular-nums;">2:00p</div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#edeae1;">&bull;</span>
+                  <span style="font-size:15px; line-height:22px; color:#edeae1; margin-left:11px;">Review the Q3 plan</span>
+                </div>
+                <!-- row: google event -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0;">
+                  <div style="flex:0 0 48px; text-align:right; padding-right:12px; font-family:'Hanken Grotesk',sans-serif; font-size:12px; line-height:22px; color:#615e56; font-variant-numeric:tabular-nums;">4:30p</div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#dd9173;">&cir;</span>
+                  <div style="display:flex; flex-direction:column; flex:1; min-width:0; margin-left:11px;">
+                    <span style="font-size:15px; line-height:22px; color:#edeae1;">Dentist</span>
+                    <span style="font-size:11.5px; color:#615e56; margin-top:1px;">from Google</span>
+                  </div>
+                </div>
+                <!-- row: own note -->
+                <div style="display:flex; align-items:flex-start; padding:7px 0;">
+                  <div style="flex:0 0 48px;"></div>
+                  <span style="flex:0 0 14px; text-align:center; font-size:13px; line-height:22px; color:#9c998e;">&ndash;</span>
+                  <span style="font-size:15px; line-height:22px; color:#edeae1; margin-left:11px;">Stepped away from the screen &mdash; felt good</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAB -->
+            <div style="position:absolute; right:22px; bottom:96px; width:58px; height:58px; border-radius:50%; background:#dd9173; color:#141310; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:300; box-shadow:0 10px 22px -6px rgba(221,145,115,0.6); z-index:8;">+</div>
+            <!-- tab bar -->
+            <div style="flex:none; height:80px; border-top:1px solid #2a2820; background:#141310; display:flex; align-items:flex-start; padding:11px 12px 0;">
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:#dd9173;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>
+                <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700;">Today</span>
+              </div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:#615e56;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="9" y1="9.5" x2="9" y2="19.5"/><line x1="14.5" y1="9.5" x2="14.5" y2="19.5"/></svg>
+                <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:600;">Calendar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#8a877e; margin-top:15px;">Today log &mdash; dark</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

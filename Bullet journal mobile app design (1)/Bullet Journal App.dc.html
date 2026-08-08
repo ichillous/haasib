@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:#dedbd2; }
+  :root{
+    --paper:#FBFAF6; --surface:#ffffff; --raised:#ffffff;
+    --ink:#272620; --sub:#6e6c63; --faint:#a8a59c; --line:#ece9e0; --hair:#f1efe8;
+    --accent:#b56a4d; --accentSoft:rgba(181,106,77,0.12);
+    --font:'Hanken Grotesk',sans-serif; --head:'Hanken Grotesk',sans-serif;
+  }
+  [data-theme="dark"]{
+    --paper:#141310; --surface:#1b1a16; --raised:#211f1a;
+    --ink:#edeae1; --sub:#9c998e; --faint:#615e56; --line:#2a2820; --hair:#232118;
+    --accent:#d98c6e; --accentSoft:rgba(217,140,110,0.16);
+  }
+  [data-variant="paper"]{ --font:'Shantell Sans',cursive; --head:'Shantell Sans',cursive; --accent:#b56a4d; --accentSoft:rgba(181,106,77,0.12); }
+  [data-variant="paper"][data-theme="dark"]{ --accent:#dd9173; --accentSoft:rgba(221,145,115,0.16); }
+  [data-variant="minimal"]{ --font:'Hanken Grotesk',sans-serif; --head:'Hanken Grotesk',sans-serif; --accent:#5a6bb3; --accentSoft:rgba(90,107,179,0.12); }
+  [data-variant="minimal"][data-theme="dark"]{ --accent:#8e9ce4; --accentSoft:rgba(142,156,228,0.16); }
+  [data-variant="editorial"]{ --font:'Hanken Grotesk',sans-serif; --head:'Bricolage Grotesque',sans-serif; --accent:#4e7355; --accentSoft:rgba(78,115,85,0.12); }
+  [data-variant="editorial"][data-theme="dark"]{ --accent:#85ac8a; --accentSoft:rgba(133,172,138,0.16); }
+  [data-scroll]::-webkit-scrollbar{ width:0; height:0; }
+  [data-scroll]{ scrollbar-width:none; }
+  @keyframes dcSheetUp{ from{ transform:translateY(102%);} to{ transform:translateY(0);} }
+  @keyframes dcScrim{ from{ opacity:0;} to{ opacity:1;} }
+  @keyframes dcPop{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" data-variant="{{ variant }}" style="min-height:100vh; width:100%; background:#dedbd2; display:flex; flex-direction:column; align-items:center; gap:16px; padding:26px 20px 40px; font-family:var(--font); color:var(--ink); box-sizing:border-box;">
+
+  <!-- prototype control bar -->
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; max-width:430px;">
+    <div style="display:flex; background:#fff; border-radius:999px; padding:3px; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+      <div onClick="{{ setPaper }}" style="{{ segPaperStyle }}">Paper</div>
+      <div onClick="{{ setMinimal }}" style="{{ segMinimalStyle }}">Minimal</div>
+      <div onClick="{{ setEditorial }}" style="{{ segEditorialStyle }}">Editorial</div>
+    </div>
+    <div onClick="{{ toggleTheme }}" style="display:flex; align-items:center; gap:7px; background:#fff; border-radius:999px; padding:8px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.08); cursor:pointer; font-size:12.5px; font-weight:600; color:#3a3a36; font-family:'Hanken Grotesk',sans-serif;">{{ themeLabel }}</div>
+    <div onClick="{{ restart }}" style="display:flex; align-items:center; background:#fff; border-radius:999px; padding:8px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.08); cursor:pointer; font-size:12.5px; font-weight:600; color:#3a3a36; font-family:'Hanken Grotesk',sans-serif;">Intro</div>
+  </div>
+
+  <!-- phone -->
+  <div style="width:408px; padding:9px; background:#0c0c0e; border-radius:54px; box-shadow:0 30px 60px -22px rgba(40,38,30,0.55), 0 6px 18px rgba(0,0,0,0.18); flex:none;">
+    <div style="position:relative; width:390px; height:820px; background:var(--paper); border-radius:46px; overflow:hidden; display:flex; flex-direction:column;">
+
+      <!-- status bar -->
+      <div style="height:52px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 7px; position:relative; z-index:5;">
+        <div style="font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:15px; color:var(--ink); letter-spacing:0.02em;">9:41</div>
+        <div style="position:absolute; left:50%; top:9px; transform:translateX(-50%); width:108px; height:30px; background:#0c0c0e; border-radius:18px;"></div>
+        <div style="display:flex; align-items:center; gap:6px; color:var(--ink);">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+          <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-opacity="0.5"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity="0.5"/></svg>
+        </div>
+      </div>
+
+      <!-- ====== ONBOARDING ====== -->
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1 1 auto; display:flex; flex-direction:column; padding:8px 32px 36px;">
+
+        <sc-if value="{{ onb0 }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; animation:dcPop 0.4s ease both;">
+          <div style="display:flex; align-items:baseline; gap:14px; font-size:46px; color:var(--accent); margin-bottom:30px;">
+            <span>&bull;</span><span>&ndash;</span><span style="font-size:34px;">&cir;</span>
+          </div>
+          <div style="font-family:var(--head); font-size:52px; font-weight:700; line-height:1; letter-spacing:-0.02em; color:var(--ink);">Marginal</div>
+          <div style="font-family:'Hanken Grotesk',sans-serif; font-size:16px; line-height:1.5; color:var(--sub); margin-top:18px; max-width:250px;">The analog bullet journal method &mdash; rebuilt for your thumb. Track the past, order the present, plan ahead.</div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ onb1 }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; animation:dcPop 0.4s ease both;">
+          <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:11px; font-weight:600; color:var(--faint);">The language</div>
+          <div style="font-family:var(--head); font-size:30px; font-weight:700; letter-spacing:-0.01em; margin:8px 0 24px; color:var(--ink);">One glyph, one meaning.</div>
+          <div style="display:flex; flex-direction:column; gap:17px; font-family:'Hanken Grotesk',sans-serif;">
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:18px; color:var(--ink);">&bull;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Task</div><div style="font-size:13px; color:var(--sub);">Something to do</div></div></div>
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:16px; color:var(--accent);">&cir;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Event</div><div style="font-size:13px; color:var(--sub);">Something that happens</div></div></div>
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:18px; color:var(--sub);">&ndash;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Note</div><div style="font-size:13px; color:var(--sub);">Something to remember</div></div></div>
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:16px; color:var(--faint);">&#10005;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Done</div><div style="font-size:13px; color:var(--sub);">Tap a task to complete it</div></div></div>
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:18px; color:var(--sub);">&rsaquo;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Migrated</div><div style="font-size:13px; color:var(--sub);">Moved to another day</div></div></div>
+            <div style="display:flex; align-items:baseline; gap:16px;"><span style="flex:0 0 22px; text-align:center; font-size:16px; color:var(--accent);">&#10038;</span><div><div style="font-size:15.5px; font-weight:600; color:var(--ink);">Priority</div><div style="font-size:13px; color:var(--sub);">A signifier for what matters</div></div></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ onb2 }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; animation:dcPop 0.4s ease both;">
+          <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:11px; font-weight:600; color:var(--faint);">Make it yours</div>
+          <div style="font-family:var(--head); font-size:30px; font-weight:700; letter-spacing:-0.01em; margin:8px 0 22px; color:var(--ink);">Pick a feel.</div>
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <div onClick="{{ setPaper }}" style="{{ cardPaperStyle }}">
+              <div style="font-family:'Shantell Sans',cursive; font-size:19px; font-weight:600; color:var(--ink);">Paper</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:var(--sub); margin-top:2px;">Handwritten, dot-grid, warm.</div>
+            </div>
+            <div onClick="{{ setMinimal }}" style="{{ cardMinimalStyle }}">
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:19px; font-weight:600; color:var(--ink); letter-spacing:-0.01em;">Minimal</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:var(--sub); margin-top:2px;">Crisp hairlines, lots of air.</div>
+            </div>
+            <div onClick="{{ setEditorial }}" style="{{ cardEditorialStyle }}">
+              <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:700; color:var(--ink); letter-spacing:-0.01em;">Editorial</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:var(--sub); margin-top:2px;">Bold type, grouped on cards.</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:18px;">
+            <div onClick="{{ setLight }}" style="{{ themeLightStyle }}">&#9728; Light</div>
+            <div onClick="{{ setDark }}" style="{{ themeDarkStyle }}">&#9789; Dark</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- footer nav -->
+        <div style="flex:none; display:flex; align-items:center; justify-content:space-between; margin-top:24px;">
+          <div style="display:flex; gap:7px;">
+            <div style="{{ dot0Style }}"></div>
+            <div style="{{ dot1Style }}"></div>
+            <div style="{{ dot2Style }}"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div onClick="{{ skipOnb }}" style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:600; color:var(--sub); cursor:pointer;">Skip</div>
+            <div onClick="{{ nextOnb }}" style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; font-weight:700; color:#fff; background:var(--accent); padding:12px 26px; border-radius:999px; cursor:pointer;">{{ onbCta }}</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ====== APP ====== -->
+      <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1 1 auto; display:flex; flex-direction:column; min-height:0; position:relative;">
+
+        <div data-scroll="1" style="flex:1 1 auto; overflow-y:auto; min-height:0;">
+
+          <!-- ---- TODAY ---- -->
+          <sc-if value="{{ tabToday }}" hint-placeholder-val="{{ true }}">
+          <div style="{{ todayWrapStyle }}">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:4px;">
+              <div>
+                <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10.5px; font-weight:600; color:var(--faint);">{{ todayEyebrow }}</div>
+                <div style="{{ todayDateStyle }}">{{ todayDate }}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:4px; margin-top:6px;">
+                <div onClick="{{ prevDay }}" style="width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:11px; cursor:pointer; color:var(--sub); border:1px solid var(--line);">&lsaquo;</div>
+                <div onClick="{{ nextDay }}" style="width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:11px; cursor:pointer; color:var(--sub); border:1px solid var(--line);">&rsaquo;</div>
+              </div>
+            </div>
+
+            <sc-if value="{{ hasEntries }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ logStyle }}">
+              <sc-for list="{{ entries }}" as="e" hint-placeholder-count="9">
+                <div style="{{ e.rowStyle }}" onClick="{{ e.onToggle }}">
+                  <div style="{{ e.timeStyle }}">{{ e.time }}</div>
+                  <div style="{{ e.bodyStyle }}">
+                    <span style="{{ e.glyphStyle }}">{{ e.glyph }}</span>
+                    <span style="{{ e.textStyle }}">{{ e.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ noEntries }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:90px 0; gap:10px;">
+              <div style="font-size:30px; color:var(--faint);">&bull;</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; color:var(--sub);">Nothing logged yet.</div>
+              <div onClick="{{ openSheet }}" style="font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:600; color:var(--accent); cursor:pointer;">+ Add the first entry</div>
+            </div>
+            </sc-if>
+          </div>
+          </sc-if>
+
+          <!-- ---- MONTH ---- -->
+          <sc-if value="{{ tabMonth }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 24px 30px;">
+            <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10.5px; font-weight:600; color:var(--faint);">2025</div>
+            <div style="{{ monthTitleStyle }}">May</div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); margin-top:18px; margin-bottom:8px;">
+              <sc-for list="{{ weekdayLabels }}" as="w" hint-placeholder-count="7">
+                <div style="text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:600; color:var(--faint);">{{ w }}</div>
+              </sc-for>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px;">
+              <sc-for list="{{ monthCells }}" as="c" hint-placeholder-count="35">
+                <div onClick="{{ c.onClick }}" style="{{ c.cellStyle }}">
+                  <span style="{{ c.numStyle }}">{{ c.label }}</span>
+                  <div style="{{ c.dotStyle }}"></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:26px; display:flex; flex-direction:column; gap:13px;">
+              <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.14em; font-size:10.5px; font-weight:600; color:var(--faint);">Logged this week</div>
+              <sc-for list="{{ weekAgenda }}" as="a" hint-placeholder-count="2">
+                <div onClick="{{ a.onClick }}" style="display:flex; align-items:center; gap:14px; padding:13px 15px; background:var(--surface); border:1px solid var(--line); border-radius:14px; cursor:pointer;">
+                  <div style="display:flex; flex-direction:column; align-items:center; min-width:34px;">
+                    <div style="font-family:'Hanken Grotesk',sans-serif; font-size:10px; font-weight:600; color:var(--faint); text-transform:uppercase;">{{ a.wd }}</div>
+                    <div style="font-family:var(--head); font-size:20px; font-weight:700; color:var(--ink);">{{ a.day }}</div>
+                  </div>
+                  <div style="flex:1; font-family:'Hanken Grotesk',sans-serif; font-size:14px; color:var(--sub);">{{ a.summary }}</div>
+                  <div style="font-size:13px; font-weight:700; color:var(--accent); background:var(--accentSoft); border-radius:8px; padding:3px 9px; font-family:'Hanken Grotesk',sans-serif;">{{ a.count }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ---- LISTS ---- -->
+          <sc-if value="{{ tabLists }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ collClosed }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:6px 24px 30px;">
+              <div style="font-family:'Hanken Grotesk',sans-serif; text-transform:uppercase; letter-spacing:0.16em; font-size:10.5px; font-weight:600; color:var(--faint);">Collections</div>
+              <div style="{{ listsTitleStyle }}">Lists</div>
+              <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
+                <sc-for list="{{ collections }}" as="col" hint-placeholder-count="4">
+                  <div onClick="{{ col.onOpen }}" style="display:flex; align-items:center; gap:14px; padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:16px; cursor:pointer;">
+                    <div style="{{ col.iconStyle }}">{{ col.glyph }}</div>
+                    <div style="flex:1;">
+                      <div style="font-family:var(--head); font-size:16.5px; font-weight:700; color:var(--ink); letter-spacing:-0.01em;">{{ col.name }}</div>
+                      <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:var(--sub); margin-top:1px;">{{ col.meta }}</div>
+                    </div>
+                    <div style="color:var(--faint); font-size:20px;">&rsaquo;</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ collOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:6px 24px 30px;">
+              <div onClick="{{ closeColl }}" style="display:inline-flex; align-items:center; gap:6px; font-family:'Hanken Grotesk',sans-serif; font-size:13px; font-weight:600; color:var(--sub); cursor:pointer; margin-bottom:14px;">&lsaquo; All lists</div>
+              <div style="{{ listsTitleStyle }}">{{ activeCollName }}</div>
+              <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; color:var(--sub); margin-top:3px;">{{ activeCollMeta }}</div>
+              <div style="margin-top:20px; display:flex; flex-direction:column;">
+                <sc-for list="{{ activeItems }}" as="it" hint-placeholder-count="5">
+                  <div onClick="{{ it.onToggle }}" style="{{ it.rowStyle }}">
+                    <span style="{{ it.glyphStyle }}">{{ it.glyph }}</span>
+                    <span style="{{ it.textStyle }}">{{ it.text }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            </sc-if>
+          </sc-if>
+
+        </div>
+
+        <!-- FAB -->
+        <div onClick="{{ openSheet }}" style="position:absolute; right:22px; bottom:90px; width:58px; height:58px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:300; box-shadow:0 10px 22px -6px var(--accent); cursor:pointer; z-index:8;">+</div>
+
+        <!-- tab bar -->
+        <div style="flex:none; height:78px; border-top:1px solid var(--line); background:var(--paper); display:flex; align-items:flex-start; padding:12px 18px 0; z-index:6;">
+          <div onClick="{{ goToday }}" style="{{ tabTodayStyle }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>
+            <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:600;">Today</span>
+          </div>
+          <div onClick="{{ goMonth }}" style="{{ tabMonthStyle }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="9" y1="9.5" x2="9" y2="19.5"/><line x1="14.5" y1="9.5" x2="14.5" y2="19.5"/></svg>
+            <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:600;">Month</span>
+          </div>
+          <div onClick="{{ goLists }}" style="{{ tabListsStyle }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="9" y1="6.5" x2="20" y2="6.5"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="17.5" x2="16" y2="17.5"/><circle cx="4.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:600;">Lists</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ====== QUICK ADD SHEET ====== -->
+      <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div onClick="{{ closeSheet }}" style="position:absolute; inset:0; background:rgba(20,18,14,0.42); animation:dcScrim 0.25s ease both;"></div>
+        <div style="position:relative; background:var(--raised); border-radius:28px 28px 46px 46px; padding:10px 24px 30px; box-shadow:0 -10px 40px rgba(0,0,0,0.18); animation:dcSheetUp 0.32s cubic-bezier(0.22,1,0.36,1) both;">
+          <div style="width:38px; height:4px; border-radius:2px; background:var(--line); margin:0 auto 18px;"></div>
+          <div style="font-family:var(--head); font-size:21px; font-weight:700; color:var(--ink); margin-bottom:16px; letter-spacing:-0.01em;">New entry</div>
+
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <div onClick="{{ draftTask }}" style="{{ typeTaskStyle }}"><span style="font-size:15px;">&bull;</span> Task</div>
+            <div onClick="{{ draftEvent }}" style="{{ typeEventStyle }}"><span style="font-size:14px;">&cir;</span> Event</div>
+            <div onClick="{{ draftNote }}" style="{{ typeNoteStyle }}"><span style="font-size:15px;">&ndash;</span> Note</div>
+          </div>
+
+          <input value="{{ draftText }}" onInput="{{ onDraftText }}" placeholder="What's on your mind?" style="width:100%; border:none; outline:none; background:transparent; font-family:var(--font); font-size:18px; color:var(--ink); padding:6px 0 14px; border-bottom:1.5px solid var(--line);" />
+
+          <div style="display:flex; align-items:center; gap:10px; margin-top:18px;">
+            <input value="{{ draftTime }}" onInput="{{ onDraftTime }}" placeholder="time" style="width:84px; border:1px solid var(--line); border-radius:11px; padding:9px 12px; outline:none; background:transparent; font-family:'Hanken Grotesk',sans-serif; font-size:14px; color:var(--ink);" />
+            <div onClick="{{ toggleDraftPri }}" style="{{ priChipStyle }}">&#10038; Priority</div>
+            <div style="flex:1;"></div>
+          </div>
+
+          <div onClick="{{ addEntry }}" style="margin-top:22px; background:var(--accent); color:#fff; text-align:center; padding:15px; border-radius:16px; font-family:'Hanken Grotesk',sans-serif; font-size:15.5px; font-weight:700; cursor:pointer;">Add to log</div>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;onboarding&quot;,&quot;today&quot;,&quot;month&quot;,&quot;collections&quot;],&quot;default&quot;:&quot;onboarding&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;paper&quot;,&quot;minimal&quot;,&quot;editorial&quot;],&quot;default&quot;:&quot;paper&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const mk = (arr) => arr.map((e,i)=>({ id:'e'+i+'_'+Math.random().toString(36).slice(2,6), ...e }));
+    this.state = {
+      screen: (props.startScreen && props.startScreen!=='onboarding') ? 'app' : 'onboarding',
+      tab: (props.startScreen==='month')?'month':(props.startScreen==='collections')?'lists':'today',
+      onbStep: 0,
+      theme: props.theme || 'light',
+      variant: props.variant || 'paper',
+      day: 9,
+      sheetOpen: false,
+      draft: { text:'', type:'task', time:'', pri:false },
+      coll: null,
+      entriesByDay: {
+        9: mk([
+          {type:'task', text:'Retreat / book tickets'},
+          {type:'task', text:'Bob / call / invoices'},
+          {type:'task', text:'Samantha / email / receipts', done:true},
+          {type:'event', time:'9:32', text:'Meditated', gap:true},
+          {type:'note', indent:1, text:'Felt super distracted'},
+          {type:'event', time:'10:15', text:'Marshall \u2014 lunch'},
+          {type:'note', indent:1, text:'@ El Salvador'},
+          {type:'note', indent:1, text:'Talked about how to help'},
+          {type:'task', time:'12:15', text:'Pick up laundry', done:true},
+          {type:'task', indent:1, text:'Claire / order / birthday cake'},
+          {type:'event', time:'1:45', text:'Kevin presentation', sig:'priority'},
+          {type:'note', indent:1, text:'Attitude is really everything'},
+          {type:'task', indent:1, text:'Check those stats'},
+          {type:'note', time:'4:45', text:'Feeling very stressed today'},
+          {type:'task', indent:1, text:'Schedule dinner with a friend'},
+          {type:'migrated', time:'6:15', text:'Finish web copy draft'},
+        ]),
+        10: mk([
+          {type:'task', text:'Write web copy'},
+          {type:'task', text:'Akira / email / new bike specs'},
+          {type:'task', text:'Jessica / buy tickets to her show'},
+          {type:'event', time:'9:15', text:'Went for a run', gap:true},
+          {type:'note', indent:1, text:'Had more energy'},
+          {type:'task', time:'12:30', text:'Schedule rest of week', done:true},
+          {type:'event', time:'12:15', text:'Niclas dinner', sig:'priority'},
+          {type:'note', indent:1, text:'So good to spend time with old friends'},
+          {type:'event', time:'1:45', text:'Talk with Raksha'},
+          {type:'note', indent:1, text:"I'm lucky to have good people in my orbit"},
+          {type:'task', time:'4:45', text:'Petra / pick up painting'},
+        ]),
+      },
+      collections: [
+        { id:'salv', name:'El Salvador / retreat', glyph:'\u2708', items: mk([
+          {type:'task', text:'Book flights'}, {type:'task', text:'Reserve casita', done:true},
+          {type:'note', text:'@ El Salvador \u2014 ask Marshall for spots'}, {type:'task', text:'Renew passport'},
+          {type:'event', text:'Surf lesson, day 2'},
+        ])},
+        { id:'books', name:'Books to read', glyph:'\u25a4', items: mk([
+          {type:'task', text:'Atomic Habits', done:true}, {type:'task', text:'The Bullet Journal Method'},
+          {type:'task', text:'Four Thousand Weeks'}, {type:'task', text:'Several Short Sentences'},
+        ])},
+        { id:'gifts', name:'Gift ideas', glyph:'\u2741', items: mk([
+          {type:'note', text:'Claire \u2014 birthday cake order'}, {type:'task', text:'Flowers for Chandra'},
+          {type:'task', text:'Petra \u2014 painting from her gallery', done:true},
+        ])},
+        { id:'habit', name:'Habit tracker', glyph:'\u2713', items: mk([
+          {type:'task', text:'Meditate', done:true}, {type:'task', text:'Move 30 min', done:true},
+          {type:'task', text:'No screens after 10'}, {type:'task', text:'Write morning page'},
+        ])},
+      ],
+    };
+  }
+
+  toggle(id){
+    this.setState(s=>{
+      const d = s.day, list = s.entriesByDay[d].map(e=> e.id===id ? {...e, done:!e.done} : e);
+      return { entriesByDay: {...s.entriesByDay, [d]: list} };
+    });
+  }
+  toggleColItem(colId, itemId){
+    this.setState(s=>({ collections: s.collections.map(c=> c.id!==colId ? c : {...c, items: c.items.map(it=> it.id===itemId ? {...it, done:!it.done} : it)}) }));
+  }
+  prevDay(){ this.setState(s=>({ day: Math.max(1, s.day-1) })); }
+  nextDay(){ this.setState(s=>({ day: Math.min(31, s.day+1) })); }
+  setDay(d){ this.setState({ day:d, tab:'today' }); }
+  openSheet(){ this.setState({ sheetOpen:true, draft:{ text:'', type:'task', time:'', pri:false } }); }
+  closeSheet(){ this.setState({ sheetOpen:false }); }
+  addEntry(){
+    const d = this.state.draft;
+    if(!d.text.trim()){ this.setState({ sheetOpen:false }); return; }
+    const entry = { id:'n'+Math.random().toString(36).slice(2,7), type:d.type, text:d.text.trim(), time:d.time.trim(), sig:d.pri?'priority':null };
+    this.setState(s=>({ entriesByDay: {...s.entriesByDay, [s.day]: [...(s.entriesByDay[s.day]||[]), entry]}, sheetOpen:false }));
+  }
+  nextOnb(){ this.setState(s=> s.onbStep>=2 ? { screen:'app' } : { onbStep:s.onbStep+1 }); }
+
+  weekday(d){ return (d-1)%7; }
+  wdShort(d){ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][this.weekday(d)]; }
+  dayLabel(d){ return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][this.weekday(d)]+', May '+d; }
+
+  buildDisplay(list, ctx){
+    const GLYPH = { task:'\u2022', event:'\u25cb', note:'\u2013', migrated:'\u203a', scheduled:'\u2039' };
+    return list.map(e=>{
+      const done = !!e.done, isTask = (e.type==='task'), pri = (e.sig==='priority');
+      const glyph = done ? '\u2715' : (GLYPH[e.type]||'\u2022');
+      const accentGlyph = pri || e.type==='event';
+      return {
+        id:e.id,
+        rowStyle:{ display:'flex', alignItems:'baseline', padding:'5px 0', marginTop:(e.gap?14:0)+'px', cursor:isTask?'pointer':'default', WebkitTapHighlightColor:'transparent', userSelect:'none' },
+        timeStyle:{ flex:'0 0 '+(ctx.timeGutter?'46px':'0px'), textAlign:'right', paddingRight:ctx.timeGutter?'12px':'0', fontSize:'12.5px', color:'var(--faint)', fontVariantNumeric:'tabular-nums', whiteSpace:'nowrap', fontFamily:"'Hanken Grotesk',sans-serif" },
+        time: ctx.timeGutter ? (e.time||'') : '',
+        bodyStyle:{ display:'flex', gap:'11px', alignItems:'baseline', marginLeft:((e.indent||0)*22)+'px', flex:'1 1 auto' },
+        glyphStyle:{ flex:'0 0 14px', textAlign:'center', fontSize:'13px', lineHeight:1.5, fontWeight:pri?700:400, color: done?'var(--faint)':(accentGlyph?'var(--accent)':'var(--ink)') },
+        glyph,
+        textStyle:{ flex:'1 1 auto', fontSize:'15px', lineHeight:1.5, textDecoration:done?'line-through':'none', textDecorationColor:'var(--faint)', opacity:done?0.55:1, color:'var(--ink)', fontWeight:pri?600:400 },
+        text:e.text,
+        onToggle: isTask ? (()=>this.toggle(e.id)) : undefined,
+      };
+    });
+  }
+
+  renderVals(){
+    const s = this.state, v = s.variant;
+    const seg = (active) => ({ padding:'7px 15px', borderRadius:'999px', fontSize:'12.5px', fontWeight:600, cursor:'pointer', fontFamily:"'Hanken Grotesk',sans-serif", background: active?'#2a2823':'transparent', color: active?'#fff':'#6b6963', transition:'all .15s' });
+
+    // onboarding cards
+    const card = (active) => ({ padding:'15px 17px', borderRadius:'16px', cursor:'pointer', background:'var(--surface)', border:'1.5px solid '+(active?'var(--accent)':'var(--line)'), boxShadow: active?'0 0 0 3px var(--accentSoft)':'none', transition:'all .15s' });
+    const themeBtn = (active) => ({ flex:1, textAlign:'center', padding:'12px', borderRadius:'13px', cursor:'pointer', fontFamily:"'Hanken Grotesk',sans-serif", fontSize:'14px', fontWeight:600, border:'1.5px solid '+(active?'var(--accent)':'var(--line)'), color:active?'var(--accent)':'var(--sub)', background:active?'var(--accentSoft)':'transparent' });
+    const dot = (active) => ({ width: active?'22px':'7px', height:'7px', borderRadius:'999px', background: active?'var(--accent)':'var(--line)', transition:'all .2s' });
+
+    // today
+    const timeGutter = true;
+    const list = s.entriesByDay[s.day] || [];
+    const entries = this.buildDisplay(list, { timeGutter });
+    const todayWrapStyle = v==='editorial'
+      ? { padding:'10px 20px 28px' }
+      : { padding:'10px 24px 28px' };
+    const logStyle = v==='paper'
+      ? { marginTop:'18px', paddingTop:'6px', backgroundImage:'radial-gradient(var(--line) 1.1px, transparent 1.1px)', backgroundSize:'22px 22px', backgroundPosition:'8px 8px' }
+      : v==='editorial'
+      ? { marginTop:'16px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'18px', padding:'14px 16px' }
+      : { marginTop:'16px', borderTop:'1px solid var(--line)', paddingTop:'10px' };
+    const todayDateStyle = v==='editorial'
+      ? { fontFamily:'var(--head)', fontSize:'30px', fontWeight:800, letterSpacing:'-0.02em', color:'var(--ink)', lineHeight:1.05, marginTop:'3px' }
+      : v==='paper'
+      ? { fontFamily:'var(--head)', fontSize:'25px', fontWeight:600, color:'var(--ink)', marginTop:'2px' }
+      : { fontFamily:'var(--head)', fontSize:'23px', fontWeight:700, letterSpacing:'-0.015em', color:'var(--ink)', marginTop:'2px' };
+    const bigTitle = (sz) => v==='editorial'
+      ? { fontFamily:'var(--head)', fontSize:sz+'px', fontWeight:800, letterSpacing:'-0.02em', color:'var(--ink)', marginTop:'3px' }
+      : { fontFamily:'var(--head)', fontSize:(sz-2)+'px', fontWeight:700, letterSpacing:'-0.015em', color:'var(--ink)', marginTop:'3px' };
+
+    // month
+    const firstWd = this.weekday(1); // May 1 weekday index
+    const cells = [];
+    for(let i=0;i<firstWd;i++) cells.push({ blank:true });
+    for(let d=1; d<=31; d++) cells.push({ day:d });
+    while(cells.length%7!==0) cells.push({ blank:true });
+    const monthCells = cells.map((c,i)=>{
+      if(c.blank) return { label:'', cellStyle:{ aspectRatio:'1', visibility:'hidden' }, numStyle:{}, dotStyle:{display:'none'}, onClick:undefined };
+      const has = !!(s.entriesByDay[c.day] && s.entriesByDay[c.day].length);
+      const isSel = c.day===s.day;
+      return {
+        label:String(c.day),
+        cellStyle:{ aspectRatio:'1', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'4px', borderRadius:'12px', cursor:'pointer', background: isSel?'var(--accent)':'transparent' },
+        numStyle:{ fontFamily:"'Hanken Grotesk',sans-serif", fontSize:'14px', fontWeight: isSel?700:500, color: isSel?'#fff':(has?'var(--ink)':'var(--faint)') },
+        dotStyle:{ width:'5px', height:'5px', borderRadius:'50%', background: !has?'transparent':(isSel?'#fff':'var(--accent)') },
+        onClick: ()=>this.setDay(c.day),
+      };
+    });
+    const weekAgenda = [9,10].map(d=>{
+      const l = s.entriesByDay[d]||[];
+      const ev = l.find(e=>e.type==='event');
+      return { wd:this.wdShort(d), day:String(d), summary: ev?ev.text:(l[0]?l[0].text:'\u2014'), count:String(l.length), onClick:()=>this.setDay(d) };
+    });
+
+    // collections
+    const collections = s.collections.map(c=>{
+      const open = c.items.filter(i=>i.type==='task' && !i.done).length;
+      return { id:c.id, name:c.name, glyph:c.glyph, meta: c.items.length+' items'+(open?'  \u00b7  '+open+' open':''),
+        iconStyle:{ flex:'0 0 42px', height:'42px', borderRadius:'12px', background:'var(--accentSoft)', color:'var(--accent)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'18px' },
+        onOpen: ()=>this.setState({ coll:c.id }) };
+    });
+    const active = s.collections.find(c=>c.id===s.coll);
+    const activeItems = active ? this.buildDisplay(active.items, { timeGutter:false }).map((d,idx)=>({...d, onToggle: (active.items[idx].type==='task'? (()=>this.toggleColItem(active.id, active.items[idx].id)) : undefined), rowStyle:{...d.rowStyle, padding:'9px 0', borderBottom:'1px solid var(--hair)'} })) : [];
+
+    // sheet
+    const typeChip = (active) => ({ display:'flex', alignItems:'center', gap:'6px', padding:'8px 14px', borderRadius:'11px', cursor:'pointer', fontFamily:"'Hanken Grotesk',sans-serif", fontSize:'13.5px', fontWeight:600, border:'1.5px solid '+(active?'var(--accent)':'var(--line)'), color: active?'var(--accent)':'var(--sub)', background: active?'var(--accentSoft)':'transparent' });
+
+    // tabs
+    const tabStyle = (active) => ({ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'4px', cursor:'pointer', color: active?'var(--accent)':'var(--faint)' });
+
+    return {
+      theme:s.theme, variant:v,
+      // control bar
+      segPaperStyle:seg(v==='paper'), segMinimalStyle:seg(v==='minimal'), segEditorialStyle:seg(v==='editorial'),
+      setPaper:()=>this.setState({variant:'paper'}), setMinimal:()=>this.setState({variant:'minimal'}), setEditorial:()=>this.setState({variant:'editorial'}),
+      toggleTheme:()=>this.setState(st=>({theme: st.theme==='light'?'dark':'light'})), themeLabel: s.theme==='light'?'\u2728 Light':'\u2789 Dark',
+      restart:()=>this.setState({ screen:'onboarding', onbStep:0 }),
+
+      // screen flags
+      isOnboarding: s.screen==='onboarding', isApp: s.screen==='app',
+      onb0: s.onbStep===0, onb1: s.onbStep===1, onb2: s.onbStep===2,
+      onbCta: s.onbStep>=2 ? 'Begin' : 'Next',
+      nextOnb:()=>this.nextOnb(), skipOnb:()=>this.setState({ screen:'app' }),
+      cardPaperStyle:card(v==='paper'), cardMinimalStyle:card(v==='minimal'), cardEditorialStyle:card(v==='editorial'),
+      themeLightStyle:themeBtn(s.theme==='light'), themeDarkStyle:themeBtn(s.theme==='dark'),
+      setLight:()=>this.setState({theme:'light'}), setDark:()=>this.setState({theme:'dark'}),
+      dot0Style:dot(s.onbStep===0), dot1Style:dot(s.onbStep===1), dot2Style:dot(s.onbStep===2),
+
+      // tabs
+      tabToday: s.tab==='today', tabMonth: s.tab==='month', tabLists: s.tab==='lists',
+      goToday:()=>this.setState({tab:'today'}), goMonth:()=>this.setState({tab:'month'}), goLists:()=>this.setState({tab:'lists', coll:null}),
+      tabTodayStyle:tabStyle(s.tab==='today'), tabMonthStyle:tabStyle(s.tab==='month'), tabListsStyle:tabStyle(s.tab==='lists'),
+
+      // today
+      todayWrapStyle, todayEyebrow:'May 2025  \u00b7  Daily log', todayDate:this.dayLabel(s.day), todayDateStyle,
+      prevDay:()=>this.prevDay(), nextDay:()=>this.nextDay(),
+      entries, logStyle, hasEntries: entries.length>0, noEntries: entries.length===0,
+      openSheet:()=>this.openSheet(),
+
+      // month
+      monthTitleStyle:bigTitle(34), weekdayLabels:['S','M','T','W','T','F','S'], monthCells, weekAgenda,
+
+      // lists
+      listsTitleStyle:bigTitle(30), collClosed: !s.coll, collOpen: !!s.coll,
+      collections, activeItems,
+      activeCollName: active?active.name:'', activeCollMeta: active?(active.items.length+' items'):'',
+      closeColl:()=>this.setState({coll:null}),
+
+      // sheet
+      sheetOpen:s.sheetOpen, closeSheet:()=>this.closeSheet(), addEntry:()=>this.addEntry(),
+      draftText:s.draft.text, draftTime:s.draft.time,
+      onDraftText:(e)=>this.setState(st=>({draft:{...st.draft, text:e.target.value}})),
+      onDraftTime:(e)=>this.setState(st=>({draft:{...st.draft, time:e.target.value}})),
+      draftTask:()=>this.setState(st=>({draft:{...st.draft,type:'task'}})), draftEvent:()=>this.setState(st=>({draft:{...st.draft,type:'event'}})), draftNote:()=>this.setState(st=>({draft:{...st.draft,type:'note'}})),
+      typeTaskStyle:typeChip(s.draft.type==='task'), typeEventStyle:typeChip(s.draft.type==='event'), typeNoteStyle:typeChip(s.draft.type==='note'),
+      toggleDraftPri:()=>this.setState(st=>({draft:{...st.draft,pri:!st.draft.pri}})), priChipStyle:typeChip(s.draft.pri),
+    };
+  }
+}
+</script>
+</body>
+</html>
